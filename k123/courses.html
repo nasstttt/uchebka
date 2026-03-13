@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курсы обучения - Kerama Marazzi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .courses-header {
+            background: linear-gradient(135deg, var(--km-primary), var(--km-secondary));
+            color: white;
+            padding: 60px 0;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .courses-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .courses-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .filters-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filters-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--km-dark);
+        }
+        
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        .km-categories {
+            margin: 50px 0;
+        }
+        
+        .km-categories h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--km-dark);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--km-primary);
+        }
+        
+        .category-card.active {
+            border-color: var(--km-primary);
+            background-color: #f0f7ff;
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            color: var(--km-primary);
+            margin-bottom: 20px;
+        }
+        
+        .category-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--km-dark);
+        }
+        
+        .category-card p {
+            color: var(--km-accent);
+            font-size: 0.95rem;
+        }
+        
+        .course-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .course-image {
+            height: 180px;
+            background: linear-gradient(135deg, #f5f5f5, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--km-primary);
+            font-size: 3.5rem;
+        }
+        
+        .course-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--km-dark);
+            flex-grow: 1;
+        }
+        
+        .course-description {
+            color: var(--km-accent);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--km-accent);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        
+        .course-meta i {
+            margin-right: 5px;
+            color: var(--km-primary);
+        }
+        
+        .course-progress {
+            margin-bottom: 20px;
+        }
+        
+        .course-progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--km-dark);
+        }
+        
+        .course-progress-bar {
+            height: 8px;
+            background-color: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .course-progress-fill {
+            height: 100%;
+            background-color: var(--km-primary);
+            border-radius: 4px;
+        }
+        
+        .course-actions {
+            margin-top: auto;
+        }
+        
+        .empty-message {
+            text-align: center;
+            padding: 60px;
+            color: var(--km-accent);
+            font-size: 1.1rem;
+            grid-column: 1 / -1;
+        }
+        
+        @media (max-width: 768px) {
+            .courses-header h1 {
+                font-size: 2rem;
+            }
+            
+            .filters-row {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo km-logo">
+                <i class="fas fa-industry"></i>
+                <span>Kerama Marazzi</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Главная</a>
+                <a href="courses.html">Курсы</a>
+                <a href="login.html" id="login-link" style="display:none;">Войти</a>
+                <a href="register.html" id="register-link" style="display:none;">Регистрация</a>
+                <a href="dashboard.html" id="dashboard-link">Личный кабинет</a>
+                <a href="admin.html" id="admin-link" style="display:none;">Админ-панель</a>
+                <a href="profile.html" class="active">Профиль</a>
+                <a href="#" id="logout-link">Выйти</a>
+            </nav>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="courses-header">
+                <h1>Курсы обучения Kerama Marazzi</h1>
+                <p>Профессиональные курсы для сотрудников компании. Получите экспертные знания о продукции и станьте специалистом в своей области.</p>
+            </div>
+            
+            <div class="filters-section">
+                <div class="filters-row">
+                    <div class="filter-group">
+                        <label for="course-search">Поиск курсов</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="course-search" placeholder="Введите название курса...">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label for="category-filter">Категория</label>
+                        <select id="category-filter">
+                            <option value="all">Все категории</option>
+                            <option value="plita">Керамическая плитка</option>
+                            <option value="keramogranit">Керамогранит</option>
+                            <option value="santehnika">Сантехника</option>
+                            <option value="decor">Мозаика и декор</option>
+                            <option value="montazh">Технологии укладки</option>
+                            <option value="commercial">Коммерческие помещения</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="level-filter">Уровень сложности</label>
+                        <select id="level-filter">
+                            <option value="all">Все уровни</option>
+                            <option value="beginner">Начальный</option>
+                            <option value="intermediate">Средний</option>
+                            <option value="advanced">Продвинутый</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="km-categories">
+                <h2>Категории курсов</h2>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="plita">
+                        <div class="category-icon">
+                            <i class="fas fa-square"></i>
+                        </div>
+                        <h3>Керамическая плитка</h3>
+                        <p>Основы производства, классификация, технические характеристики керамической плитки Kerama Marazzi</p>
+                    </div>
+                    <div class="category-card" data-category="keramogranit">
+                        <div class="category-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Керамогранит</h3>
+                        <p>Свойства, применение, коллекции керамического гранита. Отличия от обычной плитки</p>
+                    </div>
+                    <div class="category-card" data-category="santehnika">
+                        <div class="category-icon">
+                            <i class="fas fa-bath"></i>
+                        </div>
+                        <h3>Сантехника</h3>
+                        <p>Ассортимент сантехнических изделий: раковины, ванны, унитазы, смесители</p>
+                    </div>
+                    <div class="category-card" data-category="decor">
+                        <div class="category-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h3>Мозаика и декор</h3>
+                        <p>Декоративные элементы, мозаика, панно. Применение в дизайне интерьеров</p>
+                    </div>
+                    <div class="category-card" data-category="montazh">
+                        <div class="category-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Технологии укладки</h3>
+                        <p>Практические курсы по правильной укладке плитки и керамогранита</p>
+                    </div>
+                    <div class="category-card" data-category="commercial">
+                        <div class="category-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>Коммерческие помещения</h3>
+                        <p>Специфика работы с коммерческими клиентами и подбор материалов</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h2>Все курсы</h2>
+            <div class="courses-grid" id="courses-container">
+                <!-- Курсы будут загружены через JavaScript -->
+                <div class="loading">Загрузка курсов...</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kerama Marazzi</h3>
+                    <p>Официальная платформа обучения сотрудников компании Kerama Marazzi.</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Россия, Московская обл.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-envelope"></i> training@kerama-marazzi.ru</p>
+                    <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="fas fa-globe"></i> www.kerama-marazzi.ru</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy;Kerama Marazzi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Инициализация фильтров на странице курсов
+        document.addEventListener('DOMContentLoaded', function() {
+            // Настраиваем клики по категориям
+            const categoryCards = document.querySelectorAll('.category-card');
+            const categoryFilter = document.getElementById('category-filter');
+            
+            categoryCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Убираем активный класс у всех карточек
+                    categoryCards.forEach(c => c.classList.remove('active'));
+                    
+                    // Добавляем активный класс текущей карточке
+                    this.classList.add('active');
+                    
+                    // Устанавливаем значение в фильтре
+                    const category = this.getAttribute('data-category');
+                    categoryFilter.value = category;
+                    
+                    // Применяем фильтр
+                    if (window.app && typeof window.app.loadCourses === 'function') {
+                        window.app.loadCourses('', category);
+                    }
+                });
+            });
+            
+            // Настраиваем фильтры
+            const searchInput = document.getElementById('course-search');
+            const levelFilter = document.getElementById('level-filter');
+            
+            const applyFilters = () => {
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                const category = categoryFilter.value;
+                const level = levelFilter.value;
+                
+                if (window.app && typeof window.app.loadCourses === 'function') {
+                    window.app.loadCourses(searchTerm, category, level);
+                }
+            };
+            
+            // События для фильтров
+            searchInput.addEventListener('input', applyFilters);
+            categoryFilter.addEventListener('change', applyFilters);
+            levelFilter.addEventListener('change', applyFilters);
+            
+            // Применяем фильтры при загрузке страницы
+            setTimeout(applyFilters, 100);
+        });
+    </script>
+</body>
+</html>

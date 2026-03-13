@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детали курса - Kerama Marazzi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .course-detail-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .course-header-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .course-header-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f5f5, #e9ecef);
+            border-radius: 10px;
+            padding: 30px;
+        }
+        
+        .course-header-image i {
+            font-size: 8rem;
+            color: var(--km-primary);
+        }
+        
+        .course-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .course-detail-header h1 {
+            font-size: 2.2rem;
+            color: var(--km-dark);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .course-description {
+            color: var(--km-accent);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .course-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            color: var(--km-dark);
+            font-weight: 500;
+        }
+        
+        .meta-item i {
+            margin-right: 8px;
+            color: var(--km-primary);
+        }
+        
+        .course-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .course-detail-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+        }
+        
+        .course-sidebar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+        
+        .sidebar-section h3 {
+            font-size: 1.2rem;
+            color: var(--km-dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .progress-visual {
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--km-primary);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--km-accent);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .lessons-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .lesson-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--km-dark);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .lesson-item:hover {
+            background-color: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .lesson-item.active {
+            background-color: #e3f2fd;
+            border-left-color: var(--km-primary);
+        }
+        
+        .lesson-item.completed {
+            background-color: #e8f5e9;
+            border-left-color: var(--km-success);
+        }
+        
+        .lesson-item.completed .lesson-status {
+            color: var(--km-success);
+        }
+        
+        .lesson-title {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .lesson-status {
+            font-size: 0.8rem;
+            color: var(--km-accent);
+        }
+        
+        .course-main {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .course-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--km-accent);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--km-primary);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tab-content h2 {
+            font-size: 1.5rem;
+            color: var(--km-dark);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tab-content h3 {
+            font-size: 1.2rem;
+            color: var(--km-dark);
+            margin: 25px 0 15px;
+        }
+        
+        .tab-content ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .tab-content li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .lesson-detail {
+            margin-top: 20px;
+        }
+        
+        .lesson-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .lesson-header h3 {
+            font-size: 1.5rem;
+            color: var(--km-dark);
+            margin-bottom: 10px;
+        }
+        
+        .lesson-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--km-accent);
+            font-size: 0.9rem;
+        }
+        
+        .lesson-meta i {
+            margin-right: 5px;
+        }
+        
+        .completed-badge {
+            background-color: var(--km-success);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .lesson-content {
+            line-height: 1.7;
+        }
+        
+        .lesson-content p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        
+        .lesson-test {
+            margin-top: 40px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid var(--km-primary);
+        }
+        
+        .lesson-test h4 {
+            font-size: 1.3rem;
+            color: var(--km-dark);
+            margin-bottom: 15px;
+        }
+        
+        .test-questions {
+            margin: 25px 0;
+        }
+        
+        .test-question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .test-question:last-child {
+            border-bottom: none;
+        }
+        
+        .test-question p {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--km-dark);
+        }
+        
+        .test-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .test-options label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .test-options label:hover {
+            background-color: #e9ecef;
+        }
+        
+        .test-options input {
+            margin-right: 10px;
+            width: auto;
+        }
+        
+        .test-result {
+            background-color: #e8f5e9;
+            color: var(--km-success);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--km-success);
+        }
+        
+        .test-result i {
+            margin-right: 10px;
+        }
+        
+        .resources-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .resource-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .resource-icon {
+            font-size: 2rem;
+            color: var(--km-primary);
+            margin-bottom: 15px;
+        }
+        
+        .resource-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--km-dark);
+        }
+        
+        .resource-card p {
+            color: var(--km-accent);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .reviews-list {
+            margin-top: 20px;
+        }
+        
+        .review-item {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .review-item:last-child {
+            border-bottom: none;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .review-author {
+            font-weight: 600;
+            color: var(--km-dark);
+        }
+        
+        .review-date {
+            color: var(--km-accent);
+            font-size: 0.9rem;
+        }
+        
+        .review-rating {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+        
+        .review-text {
+            line-height: 1.6;
+            color: var(--km-accent);
+        }
+        
+        @media (max-width: 992px) {
+            .course-detail-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .course-detail-header {
+                flex-direction: column;
+            }
+            
+            .course-header-info, .course-header-image {
+                width: 100%;
+            }
+            
+            .course-actions {
+                justify-content: center;
+            }
+            
+            .course-tabs {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo km-logo">
+                <i class="fas fa-industry"></i>
+                <span>Kerama Marazzi</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Главная</a>
+                <a href="courses.html" class="active">Курсы обучения</a>
+                <a href="login.html" id="login-link" style="display:none;">Войти</a>
+                <a href="register.html" id="register-link" style="display:none;">Регистрация</a>
+                <a href="dashboard.html" id="dashboard-link" style="display:none;">Личный кабинет</a>
+                <a href="admin.html" id="admin-link" style="display:none;">Админ-панель</a>
+                <a href="profile.html" id="profile-link" style="display:none;">Профиль</a>
+                <a href="#" id="logout-link" style="display:none;">Выйти</a>
+            </nav>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="course-detail-header">
+                <div class="course-header-info">
+                    <div class="course-header-top">
+                        <div>
+                            <div class="km-course-category" id="course-category">Керамическая плитка</div>
+                            <div class="km-course-level beginner" id="course-level">Начальный</div>
+                        </div>
+                    </div>
+                    <h1 id="course-title">Основы керамической плитки</h1>
+                    <p class="course-description" id="course-description">Введение в производство и классификацию керамической плитки Kerama Marazzi</p>
+                    <div class="course-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-user-tie"></i>
+                            <span id="course-instructor">Технический отдел Kerama Marazzi</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="course-duration">8 часов</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-layer-group"></i>
+                            <span id="course-lessons-count">10 уроков</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-users"></i>
+                            <span id="course-students-count">120 сотрудников</span>
+                        </div>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn btn-primary" id="enroll-btn">Начать курс</button>
+                        <button class="btn btn-secondary" id="continue-btn" style="display: none;">Продолжить обучение</button>
+                        <button class="btn btn-outline" onclick="location.href='courses.html'">Назад к курсам</button>
+                    </div>
+                </div>
+                <div class="course-header-image">
+                    <i class="fas fa-square" id="course-icon"></i>
+                </div>
+            </div>
+
+            <div class="course-detail-content">
+                <div class="course-sidebar">
+                    <div class="sidebar-section">
+                        <h3>Прогресс курса</h3>
+                        <div class="progress-visual">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="course-progress-bar" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-text">Пройдено: <span id="course-progress-percent">0%</span></div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <h3>Содержание курса</h3>
+                        <div class="lessons-list" id="lessons-list">
+                            <div class="loading">Загрузка уроков...</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-main">
+                    <div class="course-tabs">
+                        <button class="tab-btn active" data-tab="overview">Обзор</button>
+                        <button class="tab-btn" data-tab="lessons">Уроки</button>
+                        <button class="tab-btn" data-tab="resources">Материалы</button>
+                        <button class="tab-btn" data-tab="reviews">Отзывы</button>
+                    </div>
+                    <div class="tab-content active" id="overview-tab">
+                        <h2>О курсе</h2>
+                        <p id="course-full-description">Этот курс предназначен для новых сотрудников компании Kerama Marazzi. Вы изучите основы производства керамической плитки, классификацию по типам, размерам, назначению. Узнаете о сырьевых материалах, технологических процессах и контроле качества на производстве Kerama Marazzi.</p>
+                        <h3>Что вы узнаете</h3>
+                        <ul id="course-learning-list">
+                            <li>История и основы производства керамической плитки</li>
+                            <li>Сырьевые материалы и их свойства</li>
+                            <li>Классификация плитки по типам и назначению</li>
+                            <li>Технологический процесс производства</li>
+                            <li>Контроль качества на производстве Kerama Marazzi</li>
+                        </ul>
+                        <h3>Для кого этот курс</h3>
+                        <p id="course-audience">Курс обязателен для всех новых сотрудников компании, а также сотрудников отдела продаж и консультантов.</p>
+                    </div>
+                    <div class="tab-content" id="lessons-tab">
+                        <h2>Уроки курса</h2>
+                        <div id="lessons-container">
+                            <div class="lesson-placeholder">
+                                <p>Выберите урок из списка слева, чтобы просмотреть его содержимое.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="resources-tab">
+                        <h2>Дополнительные материалы</h2>
+                        <p>Здесь вы найдете полезные материалы для углубленного изучения темы курса.</p>
+                        
+                        <div class="resources-list">
+                            <div class="resource-card">
+                                <div class="resource-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <h4>Каталог продукции Kerama Marazzi 2023</h4>
+                                <p>Полный каталог керамической плитки и керамогранита</p>
+                                <button class="btn btn-small btn-outline">Скачать PDF</button>
+                            </div>
+                            <div class="resource-card">
+                                <div class="resource-icon">
+                                    <i class="fas fa-film"></i>
+                                </div>
+                                <h4>Видео о производстве</h4>
+                                <p>Экскурсия по заводу Kerama Marazzi</p>
+                                <button class="btn btn-small btn-outline">Смотреть видео</button>
+                            </div>
+                            <div class="resource-card">
+                                <div class="resource-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <h4>Технические характеристики</h4>
+                                <p>Сравнительные таблицы и спецификации</p>
+                                <button class="btn btn-small btn-outline">Открыть</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="reviews-tab">
+                        <h2>Отзывы сотрудников</h2>
+                        <div class="reviews-list">
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <div class="review-author">Иванов Алексей</div>
+                                    <div class="review-date">15.03.2023</div>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="review-text">
+                                    Отличный курс для понимания основ производства. Особенно полезно для новых сотрудников отдела продаж. Материал изложен понятно и структурировано.
+                                </div>
+                            </div>
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <div class="review-author">Смирнова Мария</div>
+                                    <div class="review-date">22.03.2023</div>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <div class="review-text">
+                                    Понравилась практическая часть курса. Тесты помогают закрепить материал. Хотелось бы больше информации о новых коллекциях.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kerama Marazzi</h3>
+                    <p>Официальная платформа обучения сотрудников компании Kerama Marazzi. </p>
+                    <p><i class="fas fa-map-marker-alt"></i> Россия, Московская обл.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-envelope"></i> training@kerama-marazzi.ru</p>
+                    <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="fas fa-globe"></i> www.kerama-marazzi.ru</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy;Kerama Marazzi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Инициализация вкладок
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Убираем активный класс у всех кнопок и контента
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Добавляем активный класс текущей кнопке и соответствующему контенту
+                    this.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // Загружаем данные курса из URL параметров
+            const urlParams = new URLSearchParams(window.location.search);
+            const courseId = urlParams.get('id');
+            
+            if (courseId && window.app && typeof window.app.loadCourseDetail === 'function') {
+                window.app.loadCourseDetail(parseInt(courseId));
+            }
+        });
+    </script>
+</body>
+</html>
